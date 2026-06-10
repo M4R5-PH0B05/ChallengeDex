@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChallengeDex</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="pb">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="14" cy="14" r="13" stroke="#27272a" stroke-width="1.5" fill="#111113"/>
+        <path d="M1.2 14 A12.8 12.8 0 0 1 26.8 14 Z" fill="#dc2626"/>
+        <rect x="1" y="12.8" width="26" height="2.4" fill="#09090b"/>
+        <circle cx="14" cy="14" r="4" stroke="#27272a" stroke-width="1.5" fill="#111113"/>
+        <circle cx="14" cy="14" r="1.8" fill="#1c1c1f"/>
+      </svg>
+    </div>
+    <div class="wordmark">Challenge<b>Dex</b></div>
+    <div class="header-sep"></div>
+    <div class="header-sub">Challenge run generator</div>
+  </header>
+
+  <main>
+    <div class="generate-row">
+      <div class="page-title">
+        Your Challenge
+        <span id="challenge-num"></span>
+      </div>
+      <button class="btn-gen" id="btn-gen">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="1 4 1 10 7 10"/>
+          <path d="M3.51 15a9 9 0 1 0 .49-4.5"/>
+        </svg>
+        Roll Challenge
+      </button>
+    </div>
+
+    <div class="banner" id="banner">
+      <div class="banner-dot"></div>
+      <span id="banner-text"></span>
+    </div>
+
+    <div class="layout">
+      <div>
+        <div class="section-label">Party — 6 slots</div>
+        <div class="party-grid" id="party-grid"></div>
+      </div>
+      <div>
+        <div class="pool-section">
+          <button class="pool-header" id="pool-header" aria-expanded="false">
+            <div class="section-label" style="margin-bottom:0">Pool Options</div>
+            <span class="pool-summary" id="pool-summary"></span>
+            <svg class="pool-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+          <div class="pool-body" id="pool-body" hidden></div>
+        </div>
+
+        <div class="section-label" style="margin-top:20px">Rarities</div>
+        <div class="rarity-list" id="rarity-list">
+          <p class="rarity-empty">Roll a challenge to draw your rarities.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>ChallengeDex — not affiliated with Nintendo or The Pokémon Company</footer>
+
+  <!-- ── Pokémon Lookup Panel ──────────────────────────────────────────────── -->
+  <div class="panel-backdrop" id="panel-backdrop"></div>
+  <aside class="pokemon-panel" id="pokemon-panel">
+    <div class="panel-header">
+      <div class="panel-title-area">
+        <div class="panel-slot-label" id="panel-slot-label">Slot 01</div>
+        <div class="panel-slot-meta" id="panel-slot-meta">Gen I · Fire</div>
+      </div>
+      <button class="panel-close" id="panel-close" aria-label="Close">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="panel-search-row" id="panel-search-row">
+      <input class="panel-search" id="panel-search" type="search" placeholder="Filter…" autocomplete="off" />
+    </div>
+
+    <div class="panel-body" id="panel-body">
+      <div class="panel-loading" id="panel-loading">
+        <div class="panel-loading-spinner"></div>
+        <span>Loading…</span>
+      </div>
+    </div>
+  </aside>
+
+  <datalist id="natures-list">
+    <option>Hardy</option><option>Lonely</option><option>Brave</option><option>Adamant</option>
+    <option>Naughty</option><option>Bold</option><option>Docile</option><option>Relaxed</option>
+    <option>Impish</option><option>Lax</option><option>Timid</option><option>Hasty</option>
+    <option>Serious</option><option>Jolly</option><option>Naive</option><option>Modest</option>
+    <option>Mild</option><option>Quiet</option><option>Bashful</option><option>Rash</option>
+    <option>Calm</option><option>Gentle</option><option>Sassy</option><option>Careful</option>
+    <option>Quirky</option>
+  </datalist>
+  <script>window.ALL_RARITIES = {{ all_rarities | safe }};</script>
+  <script src="/static/script.js"></script>
+</body>
+</html>
